@@ -1,28 +1,32 @@
-node_modules
-dist
-storage*
-backups
+# dependencies and build output
+node_modules/
+dist/
+dist-ssr/
+*.tsbuildinfo
+
+# secrets and local configuration
 .env*
 !.env.example
-*.log
-.DS_Store
-.vscode
-.playwright-mcp
-docs/ACCOUNTS.md
-docs/references/
+*.local
 
-# browser tests
+# stored forms (signatures and names) and database backups
+storage*/
+backups/
+
+# test output and logs
 test-results/
 playwright-report/
-.playwright-mcp/
+*.log
+
+# editor, OS and assistant tooling
+.vscode/
+.idea/
+.DS_Store
+.claude/
 .superpowers/
+.playwright-mcp/
+CLAUDE.md
 
-# real staff names (public repo): stakeholder list, photographed samples, plan docs that cite them
-docs/plans/seed-officers.csv
-docs/plans/sample-*.pdf
-docs/plans/ics-par-generator.reference.mjs
-docs/plans/2026-11-14-update-0*-design.md
-docs/plans/2026-11-14-update-0*-implementation.md
-
-# user manual screenshots (embedded in docs/TRACES-User-Manual.pptx; rebuilt by scripts/manual)
-docs/manual/shots/
+# project documents and the scripts that build them: kept on the office computer, not in the repository
+/docs/
+/scripts/
