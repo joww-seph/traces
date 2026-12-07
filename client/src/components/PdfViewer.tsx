@@ -89,7 +89,7 @@ function LazyPage({ pageNumber, width }: { pageNumber: number; width: number }) 
   }, [near])
   return (
     <div ref={ref} className="overflow-hidden rounded border bg-white shadow-sm" style={{ width, minHeight: width * A4 }}>
-      {near && <Page pageNumber={pageNumber} width={width} renderTextLayer={false} renderAnnotationLayer={false} loading={<PageSkeleton width={width} />} />}
+      {near && <Page pageNumber={pageNumber} width={width} suspense={false} renderTextLayer={false} renderAnnotationLayer={false} loading={<PageSkeleton width={width} />} />}
     </div>
   )
 }
@@ -113,7 +113,7 @@ export function PdfPages({ url }: { url: string }) {
   return (
     <div ref={box} className="grid gap-3">
       {error ? <p className="p-6 text-center text-sm text-destructive">Could not load the PDF.</p> : (
-        <Document file={file} loading={<PageSkeleton width={width} />} onLoadSuccess={(d) => setPages(d.numPages)} onLoadError={() => setError(true)}>
+        <Document file={file} suspense={false} loading={<PageSkeleton width={width} />} onLoadSuccess={(d) => setPages(d.numPages)} onLoadError={() => setError(true)}>
           {width > 0 && Array.from({ length: pages }, (_, i) => <LazyPage key={i} pageNumber={i + 1} width={width} />)}
         </Document>
       )}
